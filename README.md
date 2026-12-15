@@ -8,18 +8,65 @@ what you can change, what is calculated, and where each number came from.
 **[Live preview →](https://djfunboy.github.io/excel-formatting-standards-skill/examples/excel-formatting-standards.html)**
 the example workbook, rendered in the browser. Click a tab to see each sheet.
 
-Give it a model to build or a workbook to fix. It applies the banker
-conventions (blue inputs, black formulas, green cross-sheet links, accounting
-formats), names the source of any imported data, and adds a check cell. Then
-it recalculates the file in a spreadsheet app and tests the model with
-realistic inputs before it hands it back, and says "UNVERIFIED" when it could
-not.
+It applies the conventions finance already uses: the investment-banking color
+code (blue inputs, black formulas, green cross-sheet links), accounting number
+formats, and the structure rules of the ICAEW Financial Modelling Code and the
+FAST Standard. Then it recalculates the file in a spreadsheet app and tests the
+model with realistic inputs before it hands it back, and says "UNVERIFIED" when
+it could not.
 
 <img src=".github/media/screenshot-light.png" alt="The example workbook, rendered in the live preview" width="100%">
 
 Works in Claude Code and any agent that reads the
 [Agent Skills](https://github.com/vercel-labs/skills) layout
 (`skills/<name>/SKILL.md`). Excel and Google Sheets both.
+
+## The standard
+
+Every workbook follows one convention, so two models built by different agents
+read the same way.
+
+- **Blue text on light gray is an input,** with a plain display name next to
+  it. Nothing else is blue, and nothing blue is a formula.
+- **Black is a formula on the same sheet. Green pulls from another sheet.**
+  Red is a link to another file, and those are avoided.
+- **Color never means good or bad.** No red for a loss, no green for a gain.
+- **No assumptions typed inside a formula.** Every rate, price or date that
+  could change has its own input cell.
+- **Imported data names its source:** the system, the report, a link and the
+  date pulled. It sits on its own tab marked "do not edit."
+- **Every workbook has a check cell that reads OK.**
+- **Zeros are dashes, negatives are in parentheses,** every header names its
+  unit, and nothing is merged.
+- **Every model opens with a Context tab,** a README for the workbook: what it
+  is, how to use it, where the data comes from and how it works.
+- **Every decision is logged on a Decisions Made tab.** Optional reading, there
+  for when someone needs the history behind a choice.
+
+## Where the rules come from
+
+| Rule | Established by |
+|---|---|
+| Blue inputs, black formulas, green links to other sheets, red links to other files | Investment-banking convention: [Wall Street Prep](https://www.wallstreetprep.com/knowledge/financial-modeling-best-practices-and-conventions/), [Financial Edge](https://www.fe.training/free-resources/financial-modeling/financial-model-formatting-numbers/) |
+| Inputs get a fill as well as blue text | [ICAEW Financial Modelling Code](https://www.icaew.com/-/media/corporate/files/technical/technology/excel-community/financial-modelling-code.ashx), Financial Edge |
+| No assumptions typed inside a formula | ICAEW Code, "Avoid hardcoding" |
+| One formula per row across periods | ICAEW Code, "Use consistent formulas"; [FAST Standard](https://www.fast-standard.org/the-fast-standard/) 3.02-01 |
+| Units in every header, one clear sign convention | ICAEW Code, "Use clear units" and "Use a clear sign convention" |
+| A visible check cell | ICAEW Code, "Include checks"; FAST 2.03-05 |
+| No merged cells | FAST 4.02-02, "Do not merge cells" |
+| Negatives in parentheses, zeros as a dash | [Financial Edge](https://www.fe.training/free-resources/financial-modeling/financial-model-formatting/); Excel's built-in Accounting format |
+| A Context tab | ICAEW Code, "Include user guidance": a worksheet dedicated to being a user guide |
+| Predict before you change an input | ICAEW Code, "Review and test your models" |
+| Name the data source, totals above sortable lists, a Decisions Made tab, restore inputs after testing | Added here, from models agents broke |
+
+<p>
+  <img src=".github/media/screenshot-dark.png" alt="The live preview in dark mode" width="66%">
+  <img src=".github/media/screenshot-phone.png" alt="The live preview at phone width" width="24%">
+</p>
+
+The workbook itself is
+[`skills/excel-formatting-standards/assets/example.xlsx`](skills/excel-formatting-standards/assets/example.xlsx):
+a small forecast with every rule applied to live cells. The data is made up.
 
 ## Install
 
@@ -70,44 +117,14 @@ The skill runs six stages.
 | **CHECK** | the checklist, every row passing | skip a row because it is probably fine |
 | **HAND BACK** | each decision logged on the Decisions Made tab, what changed, the check cell's value, the tests run | say "done" when it could not recalculate |
 
-## What the output looks like
-
-Every workbook follows one convention, so two models built by different agents
-read the same way.
-
-- **Every model opens with a Context tab,** a README for the workbook: what it
-  is, how to use it, where the data comes from and how it works. The next agent
-  reads it before touching a cell.
-- **Every decision is logged on a Decisions Made tab.** Optional reading, there
-  for when someone needs the history behind a choice.
-- **Blue text on light gray is an input,** with a plain display name next to
-  it. Nothing else is blue, and nothing blue is a formula.
-- **Black is a formula on the same sheet. Green pulls from another sheet.**
-  Red is a link to another file, and those are avoided.
-- **Color never means good or bad.** No red for a loss, no green for a gain.
-- **Imported data names its source:** the system, the report, a link and the
-  date pulled. It sits on its own tab marked "do not edit."
-- **Every workbook has a check cell that reads OK.**
-- **Zeros are dashes, negatives are in parentheses,** every header names its
-  unit, and nothing is merged.
-
-<p>
-  <img src=".github/media/screenshot-dark.png" alt="The live preview in dark mode" width="66%">
-  <img src=".github/media/screenshot-phone.png" alt="The live preview at phone width" width="24%">
-</p>
-
-The workbook itself is
-[`skills/excel-formatting-standards/assets/example.xlsx`](skills/excel-formatting-standards/assets/example.xlsx):
-a small forecast with every rule applied to live cells. The data is made up.
-
 ## Layout
 
 ```
 skills/excel-formatting-standards/
-├── SKILL.md                    the procedure, the core rules and the checklist
+├── SKILL.md                    the standard, its sources, the procedure and the checklist
 ├── references/
 │   ├── formats.md              number formats, font, fills, tab colors
-│   └── build-and-test.md       building, editing, signs, and the realistic-input test routine
+│   └── build-and-test.md       building, editing, signs and realistic-input tests
 └── assets/
     └── example.xlsx            every rule applied to a small working model
 ```
@@ -118,10 +135,9 @@ skills/excel-formatting-standards/
 formula that references another sheet is green" is. Each rule here can fail a
 specific check.
 
-The testing rules each come from a model that broke. A total row sat directly
-under a list, so sorting pulled it into the data and every sum doubled. A labor
-row pointed at the materials row and passed every review, because both
-defaults were 30%. A cash balance was floored at zero when real cash goes
+The few rules that are not in a published standard came from models agents
+broke. A total row sat directly under a list, so sorting pulled it into the data
+and every sum doubled. A cash balance was floored at zero when real cash goes
 negative. Agents now build a lot of the Excel work at my company, and these are
 the mistakes they make.
 

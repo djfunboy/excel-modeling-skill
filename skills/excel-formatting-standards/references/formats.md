@@ -22,9 +22,6 @@ follow that model's existing format.
 - **Zeros show as a dash** (`-`), not `0` or `0.00`. The formats above do this
   for you. Days and small counts are the one exception: they show plain numbers.
 - **Negatives show in parentheses**: `(123)` and `(3.2%)`, not `-123` and `-3.2%`.
-- In code libraries, escape the parentheses where the library needs it
-  (openpyxl: `'0.0%_);\(0.0%\);"-"_)'`), then confirm in a spreadsheet app that
-  the format renders as the table shows.
 
 ## Font and fills
 

@@ -174,6 +174,10 @@ figcaption, .intro { margin: 8px 0 14px; font-size: 13.5px }
 .prose-table tbody th { font: inherit; font-weight: 700; letter-spacing: normal; text-transform: none }
 .prose-table tr:last-child td, .prose-table tbody tr:last-child th { border-bottom: 0 }
 .prose-table code { font: 12px var(--mono); overflow-wrap: anywhere }
+.color-convention .color-sample {
+  display: inline-block; min-width: 6ch; padding: 3px 6px; background: white;
+  border: 1px solid #DDE2EA; border-radius: 3px; font-weight: 700;
+}
 .swatch { display: inline-block; width: .78em; height: .78em; border-radius: 2px; margin-right: .35em; background: var(--swatch) }
 .workbook { border: 1px solid var(--rule); background: var(--panel); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden }
 .sheet-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 8px 0; border-bottom: 1px solid var(--rule) }
@@ -248,92 +252,48 @@ figcaption, .intro { margin: 8px 0 14px; font-size: 13.5px }
 </div>
 
 <section class="page-panel" role="tabpanel" id="overview" aria-labelledby="tab-overview" tabindex="0">
-  <h2><span class="num" aria-hidden="true">1</span>The procedure</h2>
-  <figure>
-    <svg class="diagram-wide" viewBox="0 0 1240 116" role="img" aria-label="Read through hand back · Recalculate and test first.">
-<!-- LAYOUT GRID: horizontal spine, start x=15, y=48, 6 boxes 135 × 52, step 215. Arrows at y=74. -->
-<defs><marker id="procedure-wide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--durable)"/></marker>
-</defs>
-<text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">READ THROUGH HAND BACK · RECALCULATE AND TEST FIRST</text>
-<rect x="15" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="82.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">READ</text>
-<text x="82.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Context, then sheets</text>
-<path d="M150,74 H230" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
-<text x="190.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">context</text>
-<rect x="230" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="297.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">BUILD</text>
-<text x="297.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Apply the rules</text>
-<path d="M365,74 H445" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
-<text x="405.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">formulas</text>
-<rect x="445" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="512.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">RECALCULATE</text>
-<text x="512.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Read back values</text>
-<path d="M580,74 H660" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
-<text x="620.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">values</text>
-<rect x="660" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="727.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">TEST</text>
-<text x="727.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Low, high, 0, blank</text>
-<path d="M795,74 H875" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
-<text x="835.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">restore</text>
-<rect x="875" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="942.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">CHECK</text>
-<text x="942.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Run the checklist</text>
-<path d="M1010,74 H1090" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
-<text x="1050.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">results</text>
-<rect x="1090" y="48" width="135" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
-<text x="1157.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">HAND BACK</text>
-<text x="1157.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Log the change</text>
-</svg>
-<svg class="diagram-phone" viewBox="0 0 320 600" role="img" aria-label="Read through hand back · Recalculate and test first.">
-<!-- LAYOUT GRID: vertical spine, start x=144, y=40, 6 boxes 168 × 52, step 100. Arrows at x=228. -->
-<defs><marker id="procedure-phone-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--durable)"/></marker>
-</defs>
-<text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">READ THROUGH HAND BACK</text>
-<text x="12" y="27" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">RECALCULATE AND TEST FIRST</text>
-<rect x="144" y="40" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="61" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">READ</text>
-<text x="228.0" y="79" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Context, then sheets</text>
-<path d="M228.0,92 V140" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
-<text x="213.0" y="120" text-anchor="end" font-size="10.5" fill="var(--muted)">context</text>
-<rect x="144" y="140" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="161" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">BUILD</text>
-<text x="228.0" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Apply the rules</text>
-<path d="M228.0,192 V240" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
-<text x="213.0" y="220" text-anchor="end" font-size="10.5" fill="var(--muted)">formulas</text>
-<rect x="144" y="240" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="261" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">RECALCULATE</text>
-<text x="228.0" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Read back values</text>
-<path d="M228.0,292 V340" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
-<text x="213.0" y="320" text-anchor="end" font-size="10.5" fill="var(--muted)">values</text>
-<rect x="144" y="340" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="361" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">TEST</text>
-<text x="228.0" y="379" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Low, high, 0, blank</text>
-<path d="M228.0,392 V440" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
-<text x="213.0" y="420" text-anchor="end" font-size="10.5" fill="var(--muted)">restore</text>
-<rect x="144" y="440" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="461" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">CHECK</text>
-<text x="228.0" y="479" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Run the checklist</text>
-<path d="M228.0,492 V540" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
-<text x="213.0" y="520" text-anchor="end" font-size="10.5" fill="var(--muted)">results</text>
-<rect x="144" y="540" width="168" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
-<text x="228.0" y="561" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">HAND BACK</text>
-<text x="228.0" y="579" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Log the change</text>
-</svg>
-    <figcaption>Read Context first, then every sheet to its last row. Recalculate in Excel, LibreOffice or Google Sheets and read back the results before testing.</figcaption>
-  </figure>
+  <h2><span class="num" aria-hidden="true">1</span>The standard</h2>
+  <p>Anyone opening the workbook should be able to tell what they can change, what is calculated, and where every number came from. Color identifies inputs and formulas. A source line and a check cell show where the numbers came from.</p>
+  <h3>Investment-banking color convention</h3>
   <div class="tablewrap">
-    <table class="prose-table">
-      <thead><tr><th scope="col">Stage</th><th scope="col">Do</th><th scope="col">Why</th></tr></thead>
+    <table class="prose-table color-convention">
+      <thead><tr><th scope="col">Text color</th><th scope="col">What it means</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Read</th><td>Read Context first, then every sheet to its last row.</td><td>A workbook’s own rules win where they are more specific.</td></tr>
-        <tr><th scope="row">Build</th><td>Apply the color, source, check and structure rules.</td><td>Readers can distinguish inputs from calculations and trace the data.</td></tr>
-        <tr><th scope="row">Recalculate</th><td>Open in a spreadsheet app, recalculate and read values back.</td><td>Files saved by code may hold formulas without results.</td></tr>
-        <tr><th scope="row">Test</th><td>Use realistic low, default, high, zero and blank inputs. Restore the originals.</td><td>Different inputs can expose a formula that points at the wrong row.</td></tr>
-        <tr><th scope="row">Check</th><td>Confirm Context is first and every decision is logged on Decisions Made. Check that the check cell reads OK and there are zero error cells.</td><td>The check ties totals to the source or proves the parts add to the total.</td></tr>
-        <tr><th scope="row">Hand back</th><td>Log each decision on the Decisions Made tab. Name the sheets and cells changed, check result, tests run and anything UNVERIFIED.</td><td>The reader knows what was checked.</td></tr>
+        <tr><th scope="row"><code class="color-sample" style="color:#0000FF;background:#D9D9D9">Blue</code></th><td>An editable input. Use blue text (<code>#0000FF</code>) on light gray (<code>#D9D9D9</code>), even when blank.</td></tr>
+        <tr><th scope="row"><code class="color-sample" style="color:#000000">Black</code></th><td>A formula that uses only cells on the same sheet (<code>#000000</code>). Text labels and raw imported data are also black.</td></tr>
+        <tr><th scope="row"><code class="color-sample" style="color:#008000">Green</code></th><td>A formula that references another sheet in the same workbook (<code>#008000</code>).</td></tr>
+        <tr><th scope="row"><code class="color-sample" style="color:#FF0000">Red</code></th><td>A link to a different file (<code>#FF0000</code>). Avoid external workbook links.</td></tr>
       </tbody>
     </table>
   </div>
+  <h3>Other core rules</h3>
+  <ul>
+    <li>Give every input a plain-language display name and unit. Put changeable assumptions in their own input cells.</li>
+    <li>Name the source and pull date for imported data. Include a visible check cell that reads OK when the model ties.</li>
+    <li>Keep cells unmerged, label each row, and put totals above sortable lists.</li>
+    <li>Use accounting formats with dashes for zeros and parentheses for negatives. Name units in headers.</li>
+    <li>Put Context first and record dated decisions on a separate Decisions Made tab.</li>
+  </ul>
+  <h3>Where these rules come from</h3>
+  <div class="tablewrap" id="standard-sources">
+<table class="prose-table">
+<thead><tr><th scope="col">Rule</th><th scope="col">Established by</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blue inputs, black formulas, green links to other sheets, red links to other files</th><td>Investment-banking convention: <a href="https://www.wallstreetprep.com/knowledge/financial-modeling-best-practices-and-conventions/">Wall Street Prep</a>, <a href="https://www.fe.training/free-resources/financial-modeling/financial-model-formatting-numbers/">Financial Edge</a></td></tr>
+<tr><th scope="row">Inputs get a fill as well as blue text</th><td><a href="https://www.icaew.com/-/media/corporate/files/technical/technology/excel-community/financial-modelling-code.ashx">ICAEW Financial Modelling Code</a>: &quot;not just a defined font colour&quot;; Financial Edge: blue on a colored background for assumptions</td></tr>
+<tr><th scope="row">No assumptions typed inside a formula</th><td>ICAEW Code, &quot;Avoid hardcoding&quot;</td></tr>
+<tr><th scope="row">One formula per row across periods</th><td>ICAEW Code, &quot;Use consistent formulas&quot;; <a href="https://www.fast-standard.org/the-fast-standard/">FAST Standard</a> 3.02-01, &quot;Formulas must be consistent&quot;</td></tr>
+<tr><th scope="row">Units in every header</th><td>ICAEW Code, &quot;Use clear units&quot;</td></tr>
+<tr><th scope="row">One clear sign convention</th><td>ICAEW Code, &quot;Use a clear sign convention&quot;</td></tr>
+<tr><th scope="row">A visible check cell</th><td>ICAEW Code, &quot;Include checks&quot;; FAST 2.03-05, master error checks</td></tr>
+<tr><th scope="row">No merged cells</th><td>FAST 4.02-02, &quot;Do not merge cells&quot;</td></tr>
+<tr><th scope="row">Negatives in parentheses</th><td><a href="https://www.fe.training/free-resources/financial-modeling/financial-model-formatting/">Financial Edge</a>; zeros as a dash is Excel&#x27;s built-in Accounting format</td></tr>
+<tr><th scope="row">A Context tab</th><td>ICAEW Code, &quot;Include user guidance&quot;: a worksheet dedicated to being a user guide, not a separate file</td></tr>
+<tr><th scope="row">Predict before you change an input</th><td>ICAEW Code, &quot;Review and test your models&quot;: set expectations, change inputs, compare</td></tr>
+<tr><th scope="row">Name the data source, totals above sortable lists, a Decisions Made tab, restore inputs after testing</th><td>Added here, from models agents broke</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section class="page-panel" role="tabpanel" id="rules" aria-labelledby="tab-rules" tabindex="0" hidden>
@@ -550,15 +510,99 @@ figcaption, .intro { margin: 8px 0 14px; font-size: 13.5px }
 
 <section class="page-panel" role="tabpanel" id="build" aria-labelledby="tab-build" tabindex="0" hidden>
   <h2><span class="num" aria-hidden="true">4</span>Build &amp; test</h2>
+  <h3>The procedure</h3>
+  <figure>
+    <svg class="diagram-wide" viewBox="0 0 1240 116" role="img" aria-label="Read through hand back · Recalculate and test first.">
+<!-- LAYOUT GRID: horizontal spine, start x=15, y=48, 6 boxes 135 × 52, step 215. Arrows at y=74. -->
+<defs><marker id="procedure-wide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--durable)"/></marker>
+</defs>
+<text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">READ THROUGH HAND BACK · RECALCULATE AND TEST FIRST</text>
+<rect x="15" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="82.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">READ</text>
+<text x="82.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Context, then sheets</text>
+<path d="M150,74 H230" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
+<text x="190.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">context</text>
+<rect x="230" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="297.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">BUILD</text>
+<text x="297.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Apply the rules</text>
+<path d="M365,74 H445" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
+<text x="405.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">formulas</text>
+<rect x="445" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="512.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">RECALCULATE</text>
+<text x="512.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Read back values</text>
+<path d="M580,74 H660" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
+<text x="620.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">values</text>
+<rect x="660" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="727.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">TEST</text>
+<text x="727.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Low, high, 0, blank</text>
+<path d="M795,74 H875" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
+<text x="835.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">restore</text>
+<rect x="875" y="48" width="135" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="942.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">CHECK</text>
+<text x="942.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Run the checklist</text>
+<path d="M1010,74 H1090" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-wide-arrow)"/>
+<text x="1050.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">results</text>
+<rect x="1090" y="48" width="135" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
+<text x="1157.5" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">HAND BACK</text>
+<text x="1157.5" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Log the change</text>
+</svg>
+<svg class="diagram-phone" viewBox="0 0 320 600" role="img" aria-label="Read through hand back · Recalculate and test first.">
+<!-- LAYOUT GRID: vertical spine, start x=144, y=40, 6 boxes 168 × 52, step 100. Arrows at x=228. -->
+<defs><marker id="procedure-phone-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--durable)"/></marker>
+</defs>
+<text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">READ THROUGH HAND BACK</text>
+<text x="12" y="27" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">RECALCULATE AND TEST FIRST</text>
+<rect x="144" y="40" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="228.0" y="61" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">READ</text>
+<text x="228.0" y="79" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Context, then sheets</text>
+<path d="M228.0,92 V140" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
+<text x="213.0" y="120" text-anchor="end" font-size="10.5" fill="var(--muted)">context</text>
+<rect x="144" y="140" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="228.0" y="161" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">BUILD</text>
+<text x="228.0" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Apply the rules</text>
+<path d="M228.0,192 V240" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
+<text x="213.0" y="220" text-anchor="end" font-size="10.5" fill="var(--muted)">formulas</text>
+<rect x="144" y="240" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="228.0" y="261" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">RECALCULATE</text>
+<text x="228.0" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Read back values</text>
+<path d="M228.0,292 V340" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
+<text x="213.0" y="320" text-anchor="end" font-size="10.5" fill="var(--muted)">values</text>
+<rect x="144" y="340" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="228.0" y="361" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">TEST</text>
+<text x="228.0" y="379" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Low, high, 0, blank</text>
+<path d="M228.0,392 V440" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
+<text x="213.0" y="420" text-anchor="end" font-size="10.5" fill="var(--muted)">restore</text>
+<rect x="144" y="440" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="228.0" y="461" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">CHECK</text>
+<text x="228.0" y="479" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Run the checklist</text>
+<path d="M228.0,492 V540" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#procedure-phone-arrow)"/>
+<text x="213.0" y="520" text-anchor="end" font-size="10.5" fill="var(--muted)">results</text>
+<rect x="144" y="540" width="168" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
+<text x="228.0" y="561" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">HAND BACK</text>
+<text x="228.0" y="579" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Log the change</text>
+</svg>
+    <figcaption>Read Context first, then every sheet to its last row. Recalculate in Excel, LibreOffice or Google Sheets and read back the results before testing.</figcaption>
+  </figure>
+  <div class="tablewrap">
+    <table class="prose-table">
+      <thead><tr><th scope="col">Stage</th><th scope="col">Do</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Read</th><td>Read Context first, then every sheet to its last row.</td><td>A workbook’s own rules win where they are more specific.</td></tr>
+        <tr><th scope="row">Build</th><td>Apply the color, source, check and structure rules.</td><td>Readers can distinguish inputs from calculations and trace the data.</td></tr>
+        <tr><th scope="row">Recalculate</th><td>Open in a spreadsheet app, recalculate and read values back.</td><td>Files saved by code may hold formulas without results.</td></tr>
+        <tr><th scope="row">Test</th><td>Use realistic low, default, high, zero and blank inputs. Restore the originals.</td><td>Different inputs can expose a formula that points at the wrong row.</td></tr>
+        <tr><th scope="row">Check</th><td>Confirm Context is first and every decision is logged on Decisions Made. Check that the check cell reads OK and there are zero error cells.</td><td>The check ties totals to the source or proves the parts add to the total.</td></tr>
+        <tr><th scope="row">Hand back</th><td>Log each decision on the Decisions Made tab. Name the sheets and cells changed, check result, tests run and anything UNVERIFIED.</td><td>The reader knows what was checked.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <h3>Get the signs right</h3>
   <div class="tablewrap">
     <table class="prose-table">
       <thead><tr><th scope="col">Rule</th><th scope="col">Apply it</th><th scope="col">Why</th></tr></thead>
       <tbody>
         <tr><th scope="row">One convention</th><td>Add negative costs or subtract positive costs. Label the convention.</td><td>The label tells readers how costs flow into the total.</td></tr>
-        <tr><th scope="row">Floor values that cannot go negative</th><td>Use <code>MAX(0, …)</code> for a fee, count, amount owed or funding need. Allow negative cash or net positions.</td><td>A cash balance can go negative.</td></tr>
-        <tr><th scope="row">Use absolute value for magnitude</th><td>Use <code>ABS()</code> only when you mean the size of the number.</td><td>An unexpected negative needs investigation.</td></tr>
-        <tr><th scope="row">Guard divisions</th><td><code>IF(denominator=0, 0, …)</code></td><td>A zero input shows a dash in accounting format and avoids <code>#DIV/0!</code>.</td></tr>
+        <tr><th scope="row">Know which values can go negative</th><td>Floor fees, counts and amounts owed with <code>MAX(0, …)</code>. Allow a cash balance to go negative.</td><td>Using <code>ABS()</code> to conceal a wrong sign hides the error.</td></tr>
       </tbody>
     </table>
   </div>
@@ -570,20 +614,20 @@ figcaption, .intro { margin: 8px 0 14px; font-size: 13.5px }
 </defs>
 <text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">TEST REALISTIC INPUTS · RESTORE EVERY ORIGINAL VALUE</text>
 <rect x="20" y="48" width="240" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="140.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">LOW / DEFAULT / HIGH</text>
-<text x="140.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Keep scenarios possible</text>
+<text x="140.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">PREDICT</text>
+<text x="140.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Name expected outputs</text>
 <path d="M260,74 H340" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-wide-arrow)"/>
-<text x="300.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">vary inputs</text>
+<text x="300.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">set inputs</text>
 <rect x="340" y="48" width="240" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="460.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">ZERO / BLANK</text>
-<text x="460.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Check the base case</text>
+<text x="460.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">LOW / DEFAULT / HIGH</text>
+<text x="460.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Keep scenarios possible</text>
 <path d="M580,74 H660" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-wide-arrow)"/>
-<text x="620.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">test lists</text>
+<text x="620.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">test zero</text>
 <rect x="660" y="48" width="240" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="780.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">SORT / FILTER</text>
-<text x="780.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Tie totals and checks</text>
+<text x="780.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">ZERO / BLANK</text>
+<text x="780.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Check the base case</text>
 <path d="M900,74 H980" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-wide-arrow)"/>
-<text x="940.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">check sums</text>
+<text x="940.0" y="62" text-anchor="middle" font-size="10.5" fill="var(--muted)">reset</text>
 <rect x="980" y="48" width="240" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
 <text x="1100.0" y="69" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">RESTORE INPUTS</text>
 <text x="1100.0" y="87" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Put each value back</text>
@@ -595,40 +639,39 @@ figcaption, .intro { margin: 8px 0 14px; font-size: 13.5px }
 <text x="12" y="14" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">TEST REALISTIC INPUTS</text>
 <text x="12" y="27" font-family="var(--mono)" font-size="10" letter-spacing="1" fill="var(--muted)">RESTORE EVERY ORIGINAL VALUE</text>
 <rect x="144" y="40" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="61" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">LOW / DEFAULT / HIGH</text>
-<text x="228.0" y="79" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Keep scenarios possible</text>
+<text x="228.0" y="61" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">PREDICT</text>
+<text x="228.0" y="79" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Name expected outputs</text>
 <path d="M228.0,92 V140" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-phone-arrow)"/>
-<text x="213.0" y="120" text-anchor="end" font-size="10.5" fill="var(--muted)">vary inputs</text>
+<text x="213.0" y="120" text-anchor="end" font-size="10.5" fill="var(--muted)">set inputs</text>
 <rect x="144" y="140" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="161" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">ZERO / BLANK</text>
-<text x="228.0" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Check the base case</text>
+<text x="228.0" y="161" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">LOW / DEFAULT / HIGH</text>
+<text x="228.0" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Keep scenarios possible</text>
 <path d="M228.0,192 V240" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-phone-arrow)"/>
-<text x="213.0" y="220" text-anchor="end" font-size="10.5" fill="var(--muted)">test lists</text>
+<text x="213.0" y="220" text-anchor="end" font-size="10.5" fill="var(--muted)">test zero</text>
 <rect x="144" y="240" width="168" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<text x="228.0" y="261" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">SORT / FILTER</text>
-<text x="228.0" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Tie totals and checks</text>
+<text x="228.0" y="261" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="currentColor">ZERO / BLANK</text>
+<text x="228.0" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Check the base case</text>
 <path d="M228.0,292 V340" stroke="var(--durable)" stroke-width="1.5" fill="none" marker-end="url(#routine-phone-arrow)"/>
-<text x="213.0" y="320" text-anchor="end" font-size="10.5" fill="var(--muted)">check sums</text>
+<text x="213.0" y="320" text-anchor="end" font-size="10.5" fill="var(--muted)">reset</text>
 <rect x="144" y="340" width="168" height="52" rx="6" fill="var(--durable-bg)" stroke="var(--durable)" stroke-width="2"/>
 <text x="228.0" y="361" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--durable)">RESTORE INPUTS</text>
 <text x="228.0" y="379" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="var(--muted)">Put each value back</text>
 </svg>
-    <figcaption>Write down realistic ranges, vary inputs that share a default, and check that money still adds up when it moves between buckets.</figcaption>
+    <figcaption>Use realistic inputs, keep each scenario possible, and restore the original values after testing.</figcaption>
   </figure>
   <div class="tablewrap">
     <table class="prose-table">
       <thead><tr><th scope="col">Test</th><th scope="col">What to do</th><th scope="col">Why</th></tr></thead>
       <tbody>
         <tr><th scope="row">Predict before you change an input</th><td>Say which output should move and which one should stay the same.</td><td>A model wired to the wrong input fails this test.</td></tr>
-        <tr><th scope="row">Range</th><td>Try low, default and high. Move related inputs together and make matching defaults differ.</td><td>Scenarios stay possible and a wrong row reference becomes visible.</td></tr>
+        <tr><th scope="row">Range</th><td>Test realistic low, default and high values for key inputs.</td><td>Each scenario should remain possible. For example, when costs are shares of revenue, costs plus profit still add to 100%.</td></tr>
         <tr><th scope="row">Zero and blank</th><td>Turn off each optional input.</td><td>The model should fall back to the base case.</td></tr>
-        <tr><th scope="row">Sort, filter and tie</th><td>Sort and filter every list. Check totals and money moved between buckets.</td><td>Totals and checks should read the same before and after.</td></tr>
         <tr><th scope="row">Restore</th><td>Return every input to its original value.</td><td>The delivered workbook opens with its original inputs.</td></tr>
       </tbody>
     </table>
   </div>
   <h3>Log what changed</h3>
-  <p>Every change gets a dated entry on the Decisions Made tab: what changed, why, which cells, and how it was checked.</p>
+  <p>Log every change on the Decisions Made tab with its date, what changed, why, which cells changed, and how it was checked.</p>
 </section>
 </main>
 <script>

@@ -36,45 +36,25 @@ them most often.
   that exists but feeds nothing is a bug.
 - **Re-read the cells after any reported change,** your own included. "Fixed
   across the whole row" gets checked at both ends.
-- **Name the sheet when you cite a cell** in notes and documentation:
-  `Inputs!B31`, not `B31`.
-- **Rebuilding a workbook from code keeps the person's inputs.** Read what they
-  typed from the old file and carry it into the new one. Never write over a file
-  someone has open.
 
 ## Get the signs right
 
 - **Pick one sign convention and use it everywhere.** Costs are either
   negatives that get added, or positives that get subtracted. The label says
   which.
-- **Know which values can go negative.** A cash balance or a net position can.
-  A fee, a count, an amount owed or a funding need cannot, so floor those with
-  `MAX(0, ...)`. Do not floor a value that really can go negative, like cash on
-  hand.
-- **Use `ABS()` only when you mean the size of a number.** Never use it to make
-  a wrong sign look right. If a result comes out negative and should not, find
-  out why.
-- **Guard every division.** `IF(denominator=0, 0, ...)`, so a zero input shows
-  a dash, not `#DIV/0!`.
+- **Know which values can go negative.** Floor the ones that cannot (a fee, a
+  count, an amount owed) with `MAX(0, ...)`, and never use `ABS()` to make a
+  wrong sign look right. A cash balance can go negative; let it.
 
 ## Test with realistic inputs
 
-- **Write down a realistic range for each key input,** as a note next to the
-  input, not a limit on it. Test the low end, the default and the high end.
+- **Test realistic low, default and high values** for the key inputs, and keep
+  each scenario possible: if costs are shares of revenue, costs plus profit
+  still add to 100%.
 - **Predict before you change an input.** Say which output should move, and one
   that should stay the same. A model wired to the wrong input fails this.
-- **Keep test scenarios possible.** Inputs that share a whole move together. If
-  costs are shares of revenue, the costs plus profit still add to 100%; never
-  set every cost to its high end at once.
-- **Make inputs that default to the same value differ.** Two cost shares both at
-  30% hide a formula that points at the wrong row. Run at least one test where
-  they differ, and check that each row's formula uses the row its label names.
 - **Test zero and blank.** Turn every optional input off. The model should fall
   back to the base case, not break or show a gain that is not there.
-- **Sort and filter every list.** Totals and checks must read the same before
-  and after.
-- **Check that money adds up.** When a model moves money between buckets, the
-  buckets still sum to the same total after the move.
 - **Put the inputs back.** After testing, restore every input to its value
   before the test. Never hand back a workbook left on a test scenario.
 
