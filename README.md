@@ -18,8 +18,9 @@ A lot of the Excel work at my company is now built by AI agents, and I want all 
 - Every workbook has a check cell that reads OK.
 - No merged cells. Totals sit above any list that gets sorted or filtered.
 - Zeros show as a dash, negatives in parentheses.
+- Agents recalculate in a spreadsheet app, check signs, and test realistic low, high, zero and blank inputs before handing a model back.
 
-The full standard covers number formats, tab colors, editing rules and a checklist for before you share.
+The full standard covers number formats, tab colors, editing rules, how an agent should build and test a model, and a checklist for before you share.
 
 ## Use it with an AI agent
 
@@ -38,7 +39,7 @@ Every workbook follows EXCEL-FORMATTING-STANDARDS.md. Read it before creating or
 
 ## Where it comes from
 
-The color rules are the standard investment banking convention. The rest comes from building models with agents: name the data source, always include a check, and keep totals out of the sort range.
+The color rules are the standard investment banking convention. The rest comes from building models with agents: name the data source, always include a check, keep totals out of the sort range, and test with inputs that look like real life.
 
 ## License
 
