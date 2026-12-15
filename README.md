@@ -84,6 +84,14 @@ cp -R excel-modeling-skill/skills/excel-modeling ~/.claude/skills/
 Any other agent: point it at `skills/excel-modeling/SKILL.md` and
 tell it to follow the procedure.
 
+To update later:
+
+```bash
+npx skills update
+```
+
+A hand-copied folder updates with `git pull` in the clone, then the same copy step.
+
 ## Use
 
 It loads on its own whenever the agent creates, edits, reviews or tests a
