@@ -1,10 +1,10 @@
 ---
-name: excel-formatting-standards
+name: excel-modeling
 license: MIT
 description: "USE THIS whenever you create, edit, restyle, review or test an Excel or Google Sheets workbook: a financial model, forecast, calculator, budget, cap table, planner, tracker or any .xlsx/.xlsm file, including one written from code (openpyxl, xlsxwriter, pandas, SheetJS, Apps Script). Applies the established investment-banking and ICAEW/FAST modeling conventions so anyone can tell at a glance what they can change, what is calculated and where each number came from: blue inputs on light gray, black same-sheet formulas, green cross-sheet formulas, accounting number formats, a named source for imported data, a visible check cell, no merged cells. Also the build-and-test routine agents skip: recalculate and read back, zero error cells, sign checks, realistic low/high/zero/blank test inputs, restore the inputs afterwards. Read it before writing the first cell."
 ---
 
-# excel-formatting-standards: workbooks anyone can read at a glance
+# excel-modeling: workbooks anyone can read at a glance
 
 ## The one thing to get right
 

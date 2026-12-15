@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" width="1240" height="300" role="img" aria-label="Excel formatting standards, from reading the workbook to handing it back after testing.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" width="1240" height="300" role="img" aria-label="Excel modeling, from reading the workbook to handing it back after testing.">
 <!-- LAYOUT GRID: horizontal spine, start x=15, y=170, 6 boxes 135 × 52, step 215. Arrows at y=196. -->
 <defs><marker id="banner-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4ADE80"/></marker>
 <linearGradient id="wordmark"><stop stop-color="#22C55E"/><stop offset="1" stop-color="#4ADE80"/></linearGradient>
 </defs>
 <rect width="1240" height="300" rx="12" fill="#0A1020"/>
-<text x="40" y="78" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-.02em" fill="url(#wordmark)">excel-formatting-standards</text>
+<text x="40" y="78" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-.02em" fill="url(#wordmark)">excel-modeling</text>
 <text x="40" y="104" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing=".12em" fill="#94A3B8">BLUE IS AN INPUT · GREEN CROSSES SHEETS · EVERY NUMBER HAS A SOURCE</text>
 <text x="40" y="132" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CBD5E1">See what you can change, what is calculated, and where every number came from.</text>
 <text x="40" y="262" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing=".08em" fill="#94A3B8">SOURCE LINE · VISIBLE CHECK CELL · ZERO ERRORS AFTER RECALCULATION</text>
 <rect x="15" y="170" width="135" height="52" rx="6" fill="#111A2E" stroke="#94A3B8" stroke-width="1.8"/>
 <text x="82.5" y="191" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#E2E8F0">READ</text>
-<text x="82.5" y="209" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Read every sheet</text>
+<text x="82.5" y="209" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Context, then sheets</text>
 <path d="M150,196 H230" stroke="#4ADE80" stroke-width="1.5" fill="none" marker-end="url(#banner-arrow)"/>
 <text x="190.0" y="184" text-anchor="middle" font-size="10.5" fill="#94A3B8">context</text>
 <rect x="230" y="170" width="135" height="52" rx="6" fill="#111A2E" stroke="#94A3B8" stroke-width="1.8"/>
@@ -35,5 +35,5 @@
 <text x="1050.0" y="184" text-anchor="middle" font-size="10.5" fill="#94A3B8">results</text>
 <rect x="1090" y="170" width="135" height="52" rx="6" fill="#111A2E" stroke="#4ADE80" stroke-width="2"/>
 <text x="1157.5" y="191" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#4ADE80">HAND BACK</text>
-<text x="1157.5" y="209" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Report test results</text>
+<text x="1157.5" y="209" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Log the change</text>
 </svg>

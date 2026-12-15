@@ -1,11 +1,11 @@
-<img src=".github/media/banner.svg" alt="excel-formatting-standards: blue is an input, green crosses sheets, every number has a source" width="100%">
+<img src=".github/media/banner.svg" alt="excel-modeling: blue is an input, green crosses sheets, every number has a source" width="100%">
 
-# excel-formatting-standards
+# excel-modeling
 
 An agent skill that makes every workbook an agent builds readable at a glance:
 what you can change, what is calculated, and where each number came from.
 
-**[Live preview →](https://djfunboy.github.io/excel-formatting-standards-skill/examples/excel-formatting-standards.html)**
+**[Live preview →](https://djfunboy.github.io/excel-modeling-skill/examples/excel-modeling.html)**
 the example workbook, rendered in the browser. Click a tab to see each sheet.
 
 It applies the conventions finance already uses: the investment-banking color
@@ -65,23 +65,23 @@ read the same way.
 </p>
 
 The workbook itself is
-[`skills/excel-formatting-standards/assets/example.xlsx`](skills/excel-formatting-standards/assets/example.xlsx):
-a small forecast with every rule applied to live cells. The data is made up.
+[`skills/excel-modeling/assets/example.xlsx`](skills/excel-modeling/assets/example.xlsx):
+a 12-month operating and cash model with every rule applied to live cells. The data is made up.
 
 ## Install
 
 ```bash
-npx skills add djfunboy/excel-formatting-standards-skill
+npx skills add djfunboy/excel-modeling-skill
 ```
 
 Or copy the folder by hand. For Claude Code:
 
 ```bash
-git clone https://github.com/djfunboy/excel-formatting-standards-skill
-cp -R excel-formatting-standards-skill/skills/excel-formatting-standards ~/.claude/skills/
+git clone https://github.com/djfunboy/excel-modeling-skill
+cp -R excel-modeling-skill/skills/excel-modeling ~/.claude/skills/
 ```
 
-Any other agent: point it at `skills/excel-formatting-standards/SKILL.md` and
+Any other agent: point it at `skills/excel-modeling/SKILL.md` and
 tell it to follow the procedure.
 
 ## Use
@@ -120,7 +120,7 @@ The skill runs six stages.
 ## Layout
 
 ```
-skills/excel-formatting-standards/
+skills/excel-modeling/
 ├── SKILL.md                    the standard, its sources, the procedure and the checklist
 ├── references/
 │   ├── formats.md              number formats, font, fills, tab colors
