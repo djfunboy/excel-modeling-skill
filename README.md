@@ -150,11 +150,16 @@ Pull requests may be declined; the convention is deliberately fixed.
 
 Chris Doyle - [@djfunboy](https://x.com/djfunboy)
 
-Also by me: [workflow-artifact](https://github.com/djfunboy/workflow-artifact-skill),
-an agent skill that turns "explain how X works" into a diagrams-first HTML
-document, and [Stash](https://yourstash.ai), a Mac screenshot, screen-recording
-and clipboard tool built so AI agents can read your captures, not just look at
-the pixels.
+Also by me:
+
+- [workflow-artifact](https://github.com/djfunboy/workflow-artifact-skill) - an agent skill that turns "explain how X works" into a diagrams-first HTML document.
+- [Stash](https://yourstash.ai) - screenshots, GIFs and screen recordings on Mac, with context reports for your AI workflow.
+- [Dance Party](https://danceparty.ai) - AI-built dashboards on your office displays, through a native tvOS app.
+- [Iron Sheet](https://ironsheet.app) - a free barbell workout log for iPhone and iPad.
+- [Flipper](https://flipper.email) - a Mac mail app for Gmail and Outlook.com, with your calendar beside it.
+- [Degree Daddy](https://degreedaddy.com) - cold plunge and sauna tracking, with Strava and Apple Health.
+- [Remind](https://remind.ing) - Mac meeting reminders you can't ignore, with a full-screen alert and an AI briefing on who you're meeting.
+- [Matrix Desktop](https://matrix.watch) - film-accurate Matrix digital rain as a Mac screensaver and live wallpaper.
 
 ## License
 
